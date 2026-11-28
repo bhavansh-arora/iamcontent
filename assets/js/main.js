@@ -709,7 +709,7 @@
       const txt = b.dataset.copy || (src ? src.textContent : '');
       const lab = $('span', b) || b; const old = lab.textContent;
       const ok = () => { lab.textContent = 'Copied'; later(() => { lab.textContent = old; }, 1800); };
-      const sel = () => { if (src) { const r = d.createRange(); r.selectNodeContents(src); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } lab.textContent = 'Press Ctrl/⌘ + C'; later(() => { lab.textContent = old; }, 2400); };
+      const sel = () => { if (src) { const r = d.createRange(); r.selectNodeContents(src); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } lab.textContent = fine ? 'Press Ctrl/⌘ + C' : (src ? 'Selected · tap Copy' : 'Long-press the address to copy'); later(() => { lab.textContent = old; }, 2400); };
       if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok).catch(sel); else sel();
     }));
   }
