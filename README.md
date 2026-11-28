@@ -72,6 +72,9 @@ sitemap) and `ASSET_HOST` (where social images are served from; set it to `SITE`
 
 ## Content for the client to confirm
 
+- **Call length.** Her site (and this one) says the discovery call is 15 minutes, but the Calendly event
+  `book-a-discovery-call` is set to 30 minutes. Either shorten the Calendly event or change "15-minute" across the site.
+- Ruchi's only photo is 320×320, so it's shown small (round insets). A larger original would let us use it bigger.
 - **The Loop Check statements** (six lines) are drafted by Code Bunny. The report text for each door is Ruchi's
   own three-step copy from the coaching page.
 - **The rewritten "shoulds"** ("who I am", "how I love", "how my life unfolds", "and slowly, I am content") are

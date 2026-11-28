@@ -41,11 +41,11 @@
     list() { return Object.entries(ctx.all()).map(([k, v]) => Object.assign({ k }, v)); },
     text() { return ctx.list().map(i => `${i.label}: ${i.text}`).join('\n'); }
   };
-  const renderCtx = (scope, onChange) => {
+  const renderCtx = (scope, onChange, skip) => {
     const box = $('[data-ctx-box]', scope); if (!box) return;
     const ul = $('[data-ctx-list]', box), field = $('[data-ctx-field]', scope);
     const draw = () => {
-      const items = ctx.list();
+      const items = ctx.list().filter(i => !(skip || []).includes(i.k));
       box.hidden = !items.length; ul.innerHTML = '';
       items.forEach(i => {
         const li = d.createElement('li'), t = d.createElement('div'), b = d.createElement('b');
@@ -54,7 +54,7 @@
         x.addEventListener('click', () => { ctx.del(i.k); draw(); if (onChange) onChange(); });
         li.append(t, x); ul.append(li);
       });
-      if (field) field.value = ctx.text();
+      if (field) field.value = items.map(i => `${i.label}: ${i.text}`).join('\n');
     };
     draw();
   };
@@ -87,11 +87,11 @@
     const walk = (node) => {
       Array.from(node.childNodes).forEach(n => {
         if (n.nodeType === 3) {
-          const parts = n.textContent.split(/(\s+)/);
+          const parts = n.textContent.split(/([ \t\n\r\f]+)/);
           const frag = d.createDocumentFragment();
           parts.forEach(p => {
             if (!p) return;
-            if (/^\s+$/.test(p)) { frag.appendChild(d.createTextNode(' ')); return; }
+            if (/^[ \t\n\r\f]+$/.test(p)) { frag.appendChild(d.createTextNode(' ')); return; }
             const w = d.createElement('span'); w.className = 'w';
             const inner = d.createElement('span'); inner.textContent = p; inner.style.setProperty('--i', i++);
             w.appendChild(inner); frag.appendChild(w);
@@ -116,9 +116,9 @@
       Array.from(node.childNodes).forEach(n => {
         if (n.nodeType === 3) {
           const frag = d.createDocumentFragment();
-          n.textContent.split(/(\s+)/).forEach(p => {
+          n.textContent.split(/([ \t\n\r\f]+)/).forEach(p => {
             if (!p) return;
-            if (/^\s+$/.test(p)) { frag.appendChild(d.createTextNode(' ')); return; }
+            if (/^[ \t\n\r\f]+$/.test(p)) { frag.appendChild(d.createTextNode(' ')); return; }
             const s = d.createElement('span'); s.className = 'fw'; s.textContent = p; frag.appendChild(s);
           });
           n.replaceWith(frag);
@@ -196,7 +196,8 @@
   const setupHS = () => P.hss.forEach(h => {
     const track = $('.hs__track', h);
     if (window.innerWidth <= 960 || reduced) { h.style.height = ''; track.style.transform = ''; h._dist = 0; return; }
-    const dist = Math.max(0, track.scrollWidth - window.innerWidth);
+    const last = track.lastElementChild, pad = parseFloat(getComputedStyle(track).paddingRight) || 0;
+    const dist = Math.max(0, (last ? last.offsetLeft + last.offsetWidth + pad : track.scrollWidth) - window.innerWidth);
     h._dist = dist; h.style.height = (dist + window.innerHeight) + 'px';
   });
   const onScroll = () => {
@@ -684,9 +685,9 @@
       if (params.get('topic') === 'talk') {
         const r = $('#t2', cf); if (r) r.checked = true;
         const msg = $('#c-msg', cf);
-        if (brief && msg && !msg.value) { msg.value = `Hello Ruchi,\n\nWe’d love to plan something together: ${brief.text}\n\n`; ctx.del('talk'); }
+        if (brief && msg && !msg.value) msg.value = `Hello Ruchi,\n\nWe’d love to plan something together: ${brief.text}\n\n`;
       }
-      renderCtx(cf);
+      renderCtx(cf, null, params.get('topic') === 'talk' && brief ? ['talk'] : []);
     }
     $$('form[data-form]', main).forEach(f => f.addEventListener('submit', e => {
       e.preventDefault(); if (!f.reportValidity()) return;
@@ -846,7 +847,11 @@
       const tp = !topics.length ? 'a theme we agree together' : topics.length === 1 ? topics[0] : topics.slice(0, -1).join(', ') + ' and ' + topics[topics.length - 1];
       return `${f ? f.dataset.label : 'A talk'} on ${tp} for ${aud ? aud.value : 'a group'} of ${size ? size.value : 'some'} people, ${where ? where.value : 'online'}.`;
     };
-    const update = () => { out.textContent = compose(); };
+    try {
+      const saved = JSON.parse(store.sget('iac-talk') || 'null');
+      if (saved) $$('input', t).forEach(i => { i.checked = saved.includes(i.id); });
+    } catch (e) {}
+    const update = () => { out.textContent = compose(); store.sset('iac-talk', JSON.stringify($$('input:checked', t).map(i => i.id))); };
     t.addEventListener('change', update); update();
     send.addEventListener('click', () => ctx.set('talk', 'Talk brief', compose()));
   }
@@ -926,4 +931,8 @@
     initPage($('main'));
   }
   onScroll();
+  if (location.hash) window.addEventListener('load', () => {
+    const t = d.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) setTimeout(() => scrollToEl(t, true), 60);
+  });
 })();

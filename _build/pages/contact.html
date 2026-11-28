@@ -13,7 +13,7 @@
       </div>
     </div>
     <div class="hero-page__art" data-reveal="fade">
-      <figure class="frame tape tape--fern" data-clip style="aspect-ratio:5/4;transform:rotate(3deg)"><img src="assets/img/postcard.webp" alt="A handwritten postcard: one by one everyone comes to remember, we are healing the world, one heart at a time, one unsent letter at a time" fetchpriority="high"></figure>
+      <figure class="frame frame--arch" data-clip style="max-width:420px"><img src="assets/img/roses.webp" alt="A bunch of white roses" fetchpriority="high"></figure>
       {{BADGE}}
     </div>
   </div>
@@ -36,7 +36,6 @@
       <p class="eyebrow">Write to Ruchi</p>
       <h2 class="h1" id="f-title" data-split>Say <em>hello.</em></h2>
       <p class="body-l" data-reveal>Tell us a little about what you’re looking for. For coaching, the quickest route is the discovery call, but a note is always welcome.</p>
-      <figure class="media media--sq" data-reveal style="max-width:420px;background:transparent"><img src="assets/img/roses.webp" alt="A bunch of white roses" style="object-fit:contain"></figure>
     </div>
     <div>
       <form class="form card" data-form="contact" data-endpoint="" data-reveal>
@@ -53,7 +52,7 @@
           <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
         </div>
-        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required placeholder="What’s on your mind?"></textarea></div>
+        <div class="field" id="message"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required placeholder="What’s on your mind?"></textarea></div>
         <div class="ctx-box" data-ctx-box hidden>
           <p class="eyebrow eyebrow--plain">Sent along with your message</p>
           <ul class="ctx-list" data-ctx-list></ul>
