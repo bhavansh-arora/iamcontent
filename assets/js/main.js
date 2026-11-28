@@ -76,8 +76,12 @@
       return;
     }
     const off = (hdr ? hdr.offsetHeight : 80) + 12;
-    if (lenis) lenis.scrollTo(el, { offset: -off, duration: 1.3, immediate: !!instant, force: true });
-    else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - off, behavior: reduced || instant ? 'auto' : 'smooth' });
+    const y = window.scrollY, target = Math.max(0, el.getBoundingClientRect().top + y - off);
+    if (lenis) {
+      /* aim from the browser's real position, even if a jump just happened that Lenis hasn't seen yet */
+      if (Math.abs((lenis.animatedScroll || 0) - y) > 2) lenis.scrollTo(y, { immediate: true, force: true });
+      lenis.scrollTo(target, { duration: 1.3, immediate: !!instant, force: true });
+    } else window.scrollTo({ top: target, behavior: reduced || instant ? 'auto' : 'smooth' });
   };
 
   /* ---------- Split text into words (each word animates itself: no overflow masks) ---------- */
