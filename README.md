@@ -36,6 +36,17 @@ node _build/og.js           # redraws the social images in assets/og/ (only when
 ```
 
 `build.py` needs Python 3 and Pillow; `og.js` needs Node and Playwright.
+
+After layout edits, run the spacing audit against a local server. It flags text touching the edge of its card,
+button or chip, text spilling out of a box or the screen, and side-by-side columns that leave a hole:
+
+```bash
+python3 -m http.server 8765 --bind 127.0.0.1
+```
+
+```bash
+node _build/audit.js 390 index.html coaching.html about.html contact.html
+```
 `assets/css/style.css` holds the design system; colour, type and spacing tokens are at the top. The
 "v2 · Editorial density pass" block at the end sets the current type scale, section rhythm, numbered chapter
 heads and torn-paper seams.
