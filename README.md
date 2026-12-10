@@ -36,7 +36,15 @@ node _build/og.js           # redraws the social images in assets/og/ (only when
 ```
 
 `build.py` needs Python 3 and Pillow; `og.js` needs Node and Playwright.
-`assets/css/style.css` holds the design system; colour, type and spacing tokens are at the top.
+`assets/css/style.css` holds the design system; colour, type and spacing tokens are at the top. The
+"v2 · Editorial density pass" block at the end sets the current type scale, section rhythm, numbered chapter
+heads and torn-paper seams.
+
+Some pieces are added by the builder, so pages stay short:
+- every FAQ block gets an "Ask Ruchi directly" card under its heading (`ask_inject`);
+- every discovery-call list (`<ol class="call">`) gets its numbers and small illustrations (`call_inject`);
+- every door link to a page inside the site shows that page's artwork (`DOOR_ART` / `door_inject`);
+- `{{CTA:Title|Sub}}` renders the full-bleed green band with the "Free" call ticket that hands over to the footer.
 Settings at the top of `build.py`: `CALENDLY` (booking link), `SITE` (go-live domain for canonicals and the
 sitemap) and `ASSET_HOST` (where social images are served from; set it to `SITE` once the site moves).
 

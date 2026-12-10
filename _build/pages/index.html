@@ -30,20 +30,24 @@
 {{MARQUEE:t-fern::Awareness|acceptance|Action|motherhood|Transitions|purpose|Relationships|self-worth}}
 
 <!-- ============ INTRO ============ -->
-<section class="sec t-paper" aria-labelledby="intro-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow" id="intro-title">Helping you uncover the wisdom within</p>
+<section class="sec t-paper intro" aria-labelledby="intro-title">
+  <div class="wrap intro__grid">
+    <div class="intro__art" aria-hidden="true">
+      <figure class="polaroid polaroid--a tape" data-parallax="-0.04"><img src="assets/img/ruchi-photo.webp" alt=""><figcaption>hello, I’m Ruchi</figcaption></figure>
+      <figure class="polaroid polaroid--b tape tape--fern" data-parallax="0.06"><img src="assets/img/fern.webp" alt=""></figure>
+      <figure class="polaroid polaroid--c tape tape--blush" data-parallax="-0.02"><img src="assets/img/rose.webp" alt=""></figure>
+      <span class="intro__scribble">uncover the<br>wisdom within ↘</span>
     </div>
-    <p class="fill-text" data-fill>Everyone carries the wisdom to navigate life and write their own story. <span class="pill-img"><img src="assets/img/fern.webp" alt=""></span> Sometimes it gets quieter, covered by expectations of who we <em>should</em> be. This is a space to pause, let go of the stories that no longer fit <span class="pill-img"><img src="assets/img/rose.webp" alt=""></span> and be <em>simply seen.</em></p>
-    <div class="stats">
-      <div class="stat" data-reveal><b data-count="800" data-suffix="+">800+</b><span>Coaching and counselling hours</span></div>
-      <div class="stat" data-reveal style="--rd:.1"><b>1:1</b><span>Private sessions online, anywhere in the world</span></div>
-      <div class="stat" data-reveal style="--rd:.2"><b><em>Goa</em></b><span>In-person sessions in Goa, India</span></div>
-      <div class="stat" data-reveal style="--rd:.3"><b>West<em>+</em>East</b><span>Western psychology with Eastern wisdom and yoga therapy</span></div>
-    </div>
-    <div class="btns" style="margin-top:clamp(36px,4vw,56px)" data-reveal>
-      <a class="meet" href="about.html"><img src="assets/img/ruchi-photo.webp" alt="Ruchi Widge Bagga">Meet Ruchi, the person behind I Am Content {{ARROW}}</a>
+    <div class="intro__copy">
+      <div class="sec-head"><p class="eyebrow" id="intro-title">Helping you uncover the wisdom within</p></div>
+      <p class="fill-text" data-fill>Everyone carries the wisdom to navigate life and write their own story. <span class="pill-img"><img src="assets/img/fern.webp" alt=""></span> Sometimes it gets quieter, covered by expectations of who we <em>should</em> be. This is a space to pause, let go of the stories that no longer fit <span class="pill-img"><img src="assets/img/rose.webp" alt=""></span> and be <em>simply seen.</em></p>
+      <div class="stats stats--grid">
+        <div class="stat" data-reveal><b data-count="800" data-suffix="+">800+</b><span>Coaching and counselling hours</span></div>
+        <div class="stat" data-reveal style="--rd:.1"><b>1:1</b><span>Private sessions online, anywhere in the world</span></div>
+        <div class="stat" data-reveal style="--rd:.2"><b><em>Goa</em></b><span>In-person sessions in Goa, India</span></div>
+        <div class="stat" data-reveal style="--rd:.3"><b>West<em>+</em>East</b><span>Western psychology with Eastern wisdom and yoga therapy</span></div>
+      </div>
+      <a class="meet" href="about.html" data-reveal><img src="assets/img/ruchi-photo.webp" alt="Ruchi Widge Bagga">Meet Ruchi, the person behind I Am Content {{ARROW}}</a>
     </div>
   </div>
 </section>
@@ -56,17 +60,32 @@
       <h2 class="h1" id="fam-title" data-split>Coaching might be right for you <em>if…</em></h2>
       <p class="lead" data-reveal>None of these mean something is wrong with you. They mean you’re in a season that asks for a little more support.</p>
     </div>
-    <div class="rows">
-      <a class="row" href="coaching.html" data-hover-img="assets/img/coaching-hero.webp" data-reveal><span class="row__n">01</span><span class="row__t">You feel stuck in a problem with no way out.</span><span class="row__ico">{{ARROW}}</span></a>
-      <a class="row" href="motherhood.html" data-hover-img="assets/img/motherhood-art.webp" data-reveal><span class="row__n">02</span><span class="row__t">You’re finding your feet as a new parent, or in a new job.</span><span class="row__ico">{{ARROW}}</span></a>
-      <a class="row" href="coaching.html" data-hover-img="assets/img/bench.webp" data-reveal><span class="row__n">03</span><span class="row__t">You’re grieving someone you love.</span><span class="row__ico">{{ARROW}}</span></a>
-      <a class="row" href="coaching.html" data-hover-img="assets/img/group-talks.webp" data-reveal><span class="row__n">04</span><span class="row__t">You keep repeating patterns you can’t quite name.</span><span class="row__ico">{{ARROW}}</span></a>
-      <a class="row" href="coaching.html" data-hover-img="assets/img/coaching-room.webp" data-reveal><span class="row__n">05</span><span class="row__t">You’re overwhelmed and can’t make sense of it all.</span><span class="row__ico">{{ARROW}}</span></a>
-      <a class="row" href="coaching.html" data-hover-img="assets/img/see-the-person.webp" data-reveal><span class="row__n">06</span><span class="row__t">You want to live, not just survive.</span><span class="row__ico">{{ARROW}}</span></a>
-    </div>
-    <div class="btns" style="margin-top:clamp(36px,4vw,56px)" data-reveal>
-      {{BTN:Talk it through on a free call||btn--fern}}
-      <a class="link-arrow" href="coaching.html">How coaching works {{ARROW}}</a>
+    <div class="fam" data-fam>
+      <div class="rows">
+        <a class="row" href="coaching.html" data-fam-i="0" data-reveal><span class="row__n">01</span><span class="row__t">You feel stuck in a problem with no way out.</span><span class="row__ico">{{ARROW}}</span></a>
+        <a class="row" href="motherhood.html" data-fam-i="1" data-reveal><span class="row__n">02</span><span class="row__t">You’re finding your feet as a new parent, or in a new job.</span><span class="row__ico">{{ARROW}}</span></a>
+        <a class="row" href="coaching.html" data-fam-i="2" data-reveal><span class="row__n">03</span><span class="row__t">You’re grieving someone you love.</span><span class="row__ico">{{ARROW}}</span></a>
+        <a class="row" href="coaching.html" data-fam-i="3" data-reveal><span class="row__n">04</span><span class="row__t">You keep repeating patterns you can’t quite name.</span><span class="row__ico">{{ARROW}}</span></a>
+        <a class="row" href="coaching.html" data-fam-i="4" data-reveal><span class="row__n">05</span><span class="row__t">You’re overwhelmed and can’t make sense of it all.</span><span class="row__ico">{{ARROW}}</span></a>
+        <a class="row" href="coaching.html" data-fam-i="5" data-reveal><span class="row__n">06</span><span class="row__t">You want to live, not just survive.</span><span class="row__ico">{{ARROW}}</span></a>
+        <div class="btns" data-reveal>
+          {{BTN:Talk it through on a free call||btn--fern}}
+          <a class="link-arrow" href="coaching.html">How coaching works {{ARROW}}</a>
+        </div>
+      </div>
+      <aside class="fam__art" aria-hidden="true">
+        <div class="fam__stage" data-reveal="fade">
+          <img class="is-on" src="assets/img/coaching-hero.webp" alt="">
+          <img src="assets/img/motherhood-art.webp" alt="">
+          <img src="assets/img/bench.webp" alt="">
+          <img src="assets/img/group-talks.webp" alt="">
+          <img src="assets/img/coaching-room.webp" alt="">
+          <img src="assets/img/see-the-person.webp" alt="">
+          <span class="fam__n" data-fam-n>01</span>
+          <span class="fam__to"><small>Where this leads</small><b data-fam-to>1:1 Coaching</b></span>
+        </div>
+        <p class="fam__note">You don’t need the right words yet.</p>
+      </aside>
     </div>
   </div>
 </section>

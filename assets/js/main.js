@@ -501,7 +501,7 @@
     magnet(main);
     initRows(main); initTilt(main); initFaq(main); initQuotes(main); initChecks(main); initQuiz(main);
     initBreathe(main); initWall(main); initLetters(main); initForms(main); initCopy(main); initStars(main);
-    initClock(main); initLoop(main); initTalk(main); initBook(main);
+    initClock(main); initLoop(main); initTalk(main); initBook(main); initFam(main);
   }
 
   function initRows(main) {
@@ -511,6 +511,28 @@
       r.addEventListener('mouseenter', () => { himg.src = r.dataset.hoverImg; hov.classList.add('is-on'); hovOn = true; });
       r.addEventListener('mouseleave', hoverOff);
     });
+  }
+
+  /* "Sound familiar" rows: the art panel follows the hovered row, or the row in the middle of the screen */
+  function initFam(main) {
+    const box = $('[data-fam]', main);
+    if (!box) return;
+    const rows = $$('[data-fam-i]', box), imgs = $$('.fam__stage img', box);
+    const n = $('[data-fam-n]', box), to = $('[data-fam-to]', box);
+    const DEST = { 'motherhood.html': 'Motherhood coaching', 'coaching.html': '1:1 Coaching & counselling' };
+    let cur = -1;
+    const set = i => {
+      if (i === cur) return; cur = i;
+      imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+      rows.forEach((r, k) => r.classList.toggle('is-active', k === i));
+      if (n) n.textContent = String(i + 1).padStart(2, '0');
+      if (to) to.textContent = DEST[rows[i].getAttribute('href')] || '1:1 Coaching & counselling';
+    };
+    rows.forEach((r, k) => { r.addEventListener('mouseenter', () => set(k)); r.addEventListener('focus', () => set(k)); });
+    const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) set(+e.target.dataset.famI); }), { rootMargin: '-48% 0px -48% 0px' });
+    rows.forEach(r => o.observe(r));
+    P.cleanups.push(() => o.disconnect());
+    set(0);
   }
 
   function initTilt(main) {

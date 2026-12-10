@@ -145,24 +145,95 @@ def marquee(words, cls="", dur=38):
             f'<div class="marquee__track">{track}</div><div class="marquee__track">{track}</div></div>')
 
 def cta(title="Ready when <em>you are.</em>", sub="A 15-minute discovery call. No pressure, no commitment. Just a conversation to see if this feels right."):
+    """Full-bleed fern band that hands straight over to the footer, with a ticket for the call."""
     return f'''
-<section class="sec sec--tight t-paper" aria-labelledby="cta-title">
-  <div class="wrap">
-    <div class="cta" data-reveal="scale">
-      {FERN}
-      <div class="stack" style="--s:22px">
-        <p class="eyebrow" style="color:var(--forest)">Your next step</p>
-        <h2 class="display" id="cta-title" data-split>{title}</h2>
-        <p class="lead">{sub}</p>
-      </div>
-      <div class="cta__side">
-        {badge(extra_cls="cta__badge")}
-        <div class="btns">{btn("Book a discovery call", cls="btn--ink")}</div>
-        <p class="micro" style="color:rgba(20,32,26,.7)">Prefer writing? <a class="cta__mail" href="mailto:ruchi@iamcontent.care">ruchi@iamcontent.care</a></p>
-      </div>
+<section class="sec cta2 t-fern" aria-labelledby="cta-title">
+  <div class="cta2__glow" aria-hidden="true"></div>
+  {FERN}
+  <div class="wrap cta2__grid">
+    <div class="cta2__copy">
+      <p class="eyebrow" style="color:var(--forest)">Your next step</p>
+      <h2 class="display" id="cta-title" data-split>{title}</h2>
+      <p class="lead">{sub}</p>
+      <div class="btns">{btn("Book a discovery call", cls="btn--ink")}<a class="cta__mail" href="mailto:ruchi@iamcontent.care">or write to ruchi@iamcontent.care</a></div>
+    </div>
+    <div class="cta2__side" data-reveal="scale">
+    <a class="ticket" href="{BOOK}" aria-label="Book a free 15-minute discovery call">
+      <span class="ticket__top"><span>Admit one</span><span>Discovery call</span></span>
+      <span class="ticket__big">Free<em>.</em></span>
+      <span class="ticket__rows">
+        <span><small>Length</small>15 minutes</span>
+        <span><small>Where</small>Online · Goa</span>
+        <span><small>Bring</small>Whatever is on your mind</span>
+        <span><small>Commitment</small>None</span>
+      </span>
+      <span class="ticket__stub">
+        <img src="assets/img/ruchi-photo.webp" alt="">
+        <span>with Ruchi Widge Bagga<small>Life coach &amp; counsellor</small></span>
+        <span class="ticket__go">{ARROW}</span>
+      </span>
+    </a>
     </div>
   </div>
 </section>'''
+
+ASK = '''<div class="ask" data-reveal>
+  <img src="assets/img/ruchi-photo.webp" alt="Ruchi Widge Bagga">
+  <div class="ask__body">
+    <p class="ask__k">Didn’t see your question?</p>
+    <p class="ask__t">Ask Ruchi directly.</p>
+    <a class="ask__mail" href="mailto:ruchi@iamcontent.care">ruchi@iamcontent.care</a>
+  </div>
+  <a class="ask__go" href="{href}" aria-label="{label}">{ARROW}</a>
+</div>'''
+
+def ask_inject(body, name):
+    """Add an Ask-Ruchi card to the sticky head of every FAQ block, so the left column is never empty."""
+    href, label = ("contact.html#write", "Send Ruchi a note") if name == "book" else (BOOK, "Book a free discovery call")
+    card = ASK.format(href=href, label=label, ARROW=ARROW)
+    out, pos = [], 0
+    for m in re.finditer(r'<div class="wrap faq-grid">\s*<div class="sec-head">', body):
+        i, depth = m.end(), 1
+        while depth:
+            o = body.find("<div", i); c = body.find("</div>", i)
+            if o != -1 and o < c: depth += 1; i = o + 4
+            else: depth -= 1; i = c + 6
+        close = i - 6
+        out.append(body[pos:close] + card)
+        pos = close
+    out.append(body[pos:])
+    return "".join(out)
+
+CALL_VIZ = [
+    '''<div class="call__viz call__viz--cal" aria-hidden="true"><span class="cal">{days}</span><span class="call__chips"><i>Mornings</i><i>Evenings</i><i>Weekends</i></span></div>''',
+    '''<div class="call__viz call__viz--wave" aria-hidden="true"><span class="wave">{bars}</span><span class="call__chips"><i class="on">15:00</i><i>You talk</i><i>Ruchi listens</i></span></div>''',
+    '''<div class="call__viz call__viz--decide" aria-hidden="true"><span class="decide"><i class="on">Let’s plan sessions</i><i>Not right now</i></span><span class="call__chips"><i>Both are fine</i></span></div>''',
+]
+DOOR_ART = {
+    "what-guides-our-work.html": "see-the-person.webp", "motherhood.html": "motherhood-art.webp",
+    "reflections.html": "bench-hero.webp", "programs.html": "mother-behind-baby.webp",
+    "unsent-letters.html": "postbox.webp", "from-the-coaching-room.html": "coaching-room.webp",
+    "coaching.html": "coaching-hero.webp", "book.html": "ruchi-portrait-art.webp",
+}
+def door_inject(body):
+    """Doors that lead inside the site carry that page's artwork, so they read as places, not buttons."""
+    def rep(m):
+        art = DOOR_ART.get(m.group(1))
+        if not art: return m.group(0)
+        return m.group(0).replace('class="door"', 'class="door door--art"', 1) + f'<span class="door__img"><img src="assets/img/{art}" alt=""></span>'
+    return re.sub(r'<a class="door" href="([^"]+)"[^>]*>', rep, body)
+
+def call_inject(body):
+    days = "".join(f'<i class="{"on" if k in (3, 9, 11, 16) else ""}"></i>' for k in range(21))
+    bars = "".join(f'<i style="--h:{h}"></i>' for h in (.3,.55,.8,.45,.95,.6,.35,.7,1,.5,.25,.65,.85,.4,.7,.3,.55,.9,.45,.6,.3,.75,.5,.35))
+    viz = [CALL_VIZ[0].format(days=days), CALL_VIZ[1].format(bars=bars), CALL_VIZ[2]]
+    def per_ol(m):
+        k = [0]
+        def li(mm):
+            v = viz[k[0] % 3]; k[0] += 1
+            return mm.group(0) + f'<span class="call__n">0{k[0]}</span>' + v
+        return re.sub(r'<li class="call__step"[^>]*>', li, m.group(0))
+    return re.sub(r'<ol class="call">.*?</ol>', per_ol, body, flags=re.S)
 
 def faq(items):
     out = []
@@ -385,7 +456,7 @@ def main():
         TITLES[name] = meta.get("curtain", "")
     built = []
     for name, meta, rest in pages:
-        body = expand(faqs_expand(rest))
+        body = door_inject(call_inject(ask_inject(expand(faqs_expand(rest)), name)))
         out = img_attrs(page(meta, body, name, build_id))
         target = ROOT / ("index.html" if name == "index" else f"{name}.html")
         target.write_text(out, encoding="utf-8")
